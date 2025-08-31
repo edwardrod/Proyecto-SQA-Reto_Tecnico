@@ -81,3 +81,8 @@ Los pantallazos y reportes se generan dentro de target/site/serenity.
 - Ejecuta ./gradlew test aggregate.
 
 **Asegúrate de que el glue de Cucumber coincide con el paquete de tus step definitions (en tu Runner).**
+
+## 🐞 Reporte de BUGs
+```
+/docs/bugs/UI-DATEPICKER-001.md
+```
