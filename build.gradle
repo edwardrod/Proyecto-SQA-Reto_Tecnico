@@ -1,0 +1,62 @@
+// build.gradle (Groovy) — raíz
+///groovy
+plugins {
+    id 'java'
+    id 'idea'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '4.2.34'  // 👈
+}
+
+group = 'co.sqa.reto'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    serenityVersion = '4.2.17'
+    junitVersion    = '4.13.2'
+    assertjVersion  = '3.26.0'
+}
+
+dependencies {
+    implementation "net.serenity-bdd:serenity-core:${serenityVersion}",
+                   "net.serenity-bdd:serenity-screenplay:${serenityVersion}",
+                   "net.serenity-bdd:serenity-screenplay-webdriver:${serenityVersion}",
+                   "net.serenity-bdd:serenity-ensure:${serenityVersion}"
+
+    testImplementation  "net.serenity-bdd:serenity-cucumber:${serenityVersion}",
+                        "net.serenity-bdd:serenity-junit:${serenityVersion}",
+                        "junit:junit:${junitVersion}"
+
+    implementation "org.assertj:assertj-core:${assertjVersion}"
+}
+
+
+test {
+    useJUnit()
+    systemProperty 'webdriver.driver', System.getProperty('webdriver.driver', 'chrome')
+    systemProperty 'cucumber.filter.tags', System.getProperty('cucumber.filter.tags', '')
+    systemProperties "file.enconding": "UTF-8"
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+    }
+
+    gradle.startParameter.continueOnFailure = true
+    test.finalizedBy(aggregate)
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+}
